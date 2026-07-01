@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Mono", monospace;
+  --font-mono: "Space Mono", monospace;
+  --font-display: "Oswald", sans-serif;
+  
+  --color-industrial-bg: #111113;
+  --color-industrial-ink: #F8F7F4;
+  --color-industrial-accent: #E63946;
+  --color-industrial-card: #18181A;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: var(--color-industrial-accent);
+  color: var(--color-industrial-bg);
+}
+
+/* Scroll reveal animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered animation delays for child elements */
+.reveal-on-scroll > * {
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* Scroll indicator animation for testimonials */
+@keyframes scroll-indicator {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-scroll-indicator {
+  animation: scroll-indicator 6s linear infinite;
+}
+
+/* Smooth fade-in for modals */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#modal-container,
+#spec-modal-container,
+#sub-modal-container {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* Smooth pulse for status indicator */
+@keyframes pulse-status {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-pulse {
+  animation: pulse-status 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
